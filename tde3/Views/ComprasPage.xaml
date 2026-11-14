@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:tde3.ViewModels"
+             xmlns:models="clr-namespace:tde3.Models"
+             x:Class="tde3.Views.ComprasPage"
+             x:DataType="vm:ComprasViewModel"
+             Title="Compras">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Nova compra -->
+            <Label Text="Nova compra" Style="{StaticResource SubHeadline}" HorizontalOptions="Start" />
+
+            <Picker Title="Cliente"
+                    ItemsSource="{Binding Clientes}"
+                    ItemDisplayBinding="{Binding Nome, x:DataType=models:Cliente}"
+                    SelectedItem="{Binding ClienteSelecionado}" />
+
+            <Picker Title="Produto"
+                    ItemsSource="{Binding Produtos}"
+                    ItemDisplayBinding="{Binding Descricao, x:DataType=models:Produto}"
+                    SelectedItem="{Binding ProdutoSelecionado}" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Entry Grid.Column="0" Placeholder="Quantidade" Keyboard="Numeric" MaxLength="6"
+                       Text="{Binding Quantidade}" />
+                <Button Grid.Column="1" Text="Adicionar" Command="{Binding AdicionarItemCommand}" />
+            </Grid>
+
+            <!-- Carrinho -->
+            <Label Text="Carrinho" Style="{StaticResource SubHeadline}" HorizontalOptions="Start" Margin="0,8,0,0" />
+
+            <Label Text="Nenhum item adicionado." TextColor="{StaticResource Gray500}"
+                   IsVisible="{Binding CarrinhoVazio}" />
+
+            <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding Carrinho}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ItemCarrinho">
+                        <Border Padding="12" StrokeShape="RoundRectangle 8" Stroke="{StaticResource Gray300}">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding NomeProduto}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Resumo}" TextColor="{StaticResource Gray500}" FontSize="13" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Remover"
+                                        BackgroundColor="{StaticResource Danger}"
+                                        Command="{Binding RemoverItemCommand, Source={RelativeSource AncestorType={x:Type vm:ComprasViewModel}}}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Text="{Binding Total, StringFormat='Total: R$ {0:N2}'}"
+                   FontSize="20" FontAttributes="Bold" HorizontalOptions="End" />
+
+            <Button Text="Finalizar compra" Command="{Binding FinalizarCommand}" />
+
+            <!-- Histórico -->
+            <Label Text="Histórico de compras" Style="{StaticResource SubHeadline}" HorizontalOptions="Start" Margin="0,16,0,0" />
+
+            <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding Historico}">
+                <BindableLayout.EmptyView>
+                    <Label Text="Nenhuma compra registrada." TextColor="{StaticResource Gray500}" />
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:CompraResumo">
+                        <Border Padding="12" StrokeShape="RoundRectangle 8" Stroke="{StaticResource Gray300}">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding CodigoCompra, StringFormat='Compra #{0}'}" FontAttributes="Bold" />
+                                    <Label Text="{Binding NomeCliente}" />
+                                    <Label Text="{Binding DataCompra, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                           TextColor="{StaticResource Gray500}" FontSize="12" />
+                                    <Label Text="{Binding ResumoItens}" TextColor="{StaticResource Gray500}" FontSize="12" />
+                                    <Label Text="{Binding ValorTotal, StringFormat='Total: R$ {0:N2}'}"
+                                           TextColor="ForestGreen" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Excluir" VerticalOptions="Start"
+                                        BackgroundColor="{StaticResource Danger}"
+                                        Command="{Binding ExcluirCompraCommand, Source={RelativeSource AncestorType={x:Type vm:ComprasViewModel}}}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

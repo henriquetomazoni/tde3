@@ -1,0 +1,19 @@
+## Build
+bin/
+obj/
+[Bb]uild/
+*.user
+*.suo
+
+## IDEs
+.vs/
+.idea/
+.vscode/
+
+## SO
+.DS_Store
+Thumbs.db
+
+## Pacotes / publicação
+*.nupkg
+publish/

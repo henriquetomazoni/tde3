@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:tde3.ViewModels"
+             xmlns:models="clr-namespace:tde3.Models"
+             x:Class="tde3.Views.ProdutosPage"
+             x:DataType="vm:ProdutosViewModel"
+             Title="Produtos">
+
+    <Grid RowDefinitions="Auto,*" RowSpacing="12" Padding="16">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Entry Placeholder="Nome do produto" MaxLength="50" Text="{Binding Nome}" />
+            <Entry Placeholder="Tipo (ex: Bebida)" MaxLength="50" Text="{Binding Tipo}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Entry Grid.Column="0" Placeholder="Preço (ex: 10,50)" Keyboard="Numeric" Text="{Binding Preco}" />
+                <Entry Grid.Column="1" Placeholder="Estoque" Keyboard="Numeric" MaxLength="9" Text="{Binding Estoque}" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button Grid.Column="0" Text="{Binding TextoSalvar}" Command="{Binding SalvarCommand}" />
+                <Button Grid.Column="1" Text="Excluir" Command="{Binding ExcluirCommand}"
+                        BackgroundColor="{StaticResource Danger}" />
+                <Button Grid.Column="2" Text="Novo" Command="{Binding NovoCommand}"
+                        BackgroundColor="{StaticResource Gray500}" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Produtos}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding Selecionado}">
+            <CollectionView.EmptyView>
+                <Label Text="Nenhum produto cadastrado." HorizontalOptions="Center" Margin="0,24" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Produto">
+                    <Border Padding="12" Margin="0,4"
+                            StrokeShape="RoundRectangle 8"
+                            Stroke="{StaticResource Gray300}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding NomeProduto}" FontAttributes="Bold" FontSize="16" />
+                            <Label Text="{Binding Tipo, StringFormat='Tipo: {0}'}" TextColor="{StaticResource Gray500}" />
+                            <Label Text="{Binding Preco, StringFormat='R$ {0:N2}'}" TextColor="ForestGreen" FontAttributes="Bold" />
+                            <Label Text="{Binding QtdEstoque, StringFormat='Estoque: {0} un'}" TextColor="{StaticResource Gray500}" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
